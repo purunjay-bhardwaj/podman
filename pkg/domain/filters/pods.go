@@ -65,7 +65,16 @@ func GeneratePodFilterFunc(filter string, filterValues []string, r *libpod.Runti
 		}, nil
 	case "ctr-status":
 		for _, filterValue := range filterValues {
-			if !slices.Contains([]string{"created", "running", "paused", "stopped", "exited", "unknown"}, filterValue) {
+			// Validate against the full set of container states
+			// (define.StringToContainerStatus), not a hand-maintained
+			// subset: the previous hardcoded list of
+			// created/running/paused/stopped/exited/unknown omitted
+			// "initialized", "removing", and "stopping", so any pod
+			// containing a container in one of those states could
+			// never be matched via --filter ctr-status=<value>, even
+			// though the matching logic a few lines down already
+			// handles them correctly.
+			if _, err := define.StringToContainerStatus(filterValue); err != nil {
 				return nil, fmt.Errorf("%s is not a valid status", filterValue)
 			}
 		}
