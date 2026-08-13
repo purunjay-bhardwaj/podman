@@ -9,6 +9,8 @@ podman\-container\-prune - Remove all stopped containers from local storage
 ## DESCRIPTION
 **podman container prune** removes all stopped containers from local storage.
 
+**NOTE:** Containers that are part of a pod are never removed by **podman container prune**, even if they are stopped. This includes the infra container of a pod as well as any other pod member. Stopped containers that belong to a pod can be removed with **[podman pod prune](podman-pod-prune.1.md)** or **[podman rm](podman-rm.1.md)**.
+
 ## OPTIONS
 #### **--filter**=*filters*
 
@@ -74,7 +76,7 @@ Are you sure you want to continue? [y/N] y
 ```
 
 ## SEE ALSO
-**[podman(1)](podman.1.md)**, **[podman-ps(1)](podman-ps.1.md)**
+**[podman(1)](podman.1.md)**, **[podman-ps(1)](podman-ps.1.md)**, **[podman-pod-prune(1)](podman-pod-prune.1.md)**, **[podman-rm(1)](podman-rm.1.md)**
 
 ## HISTORY
 December 2018, Originally compiled by Brent Baude <bbaude@redhat.com>\

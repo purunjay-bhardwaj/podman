@@ -20,7 +20,9 @@ import (
 var (
 	pruneDescription = `podman container prune
 
-	Removes all non running containers`
+	Removes all non running containers.
+	Containers that are part of a pod are never removed, even if stopped;
+	use "podman pod prune" or "podman rm" for those.`
 	pruneCommand = &cobra.Command{
 		Use:               "prune [options]",
 		Short:             "Remove all non running containers",
